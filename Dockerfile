@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Image multi-arch (linux/arm64 pour Raspberry Pi 4, linux/amd64).
 # Images de base épinglées par digest : Dependabot ouvre une PR à chaque correctif publié.
-FROM ghcr.io/astral-sh/uv:0.13@sha256:af22a52f5eafef3d78e551599d405c02df61919d18028f0cea8eda93bc9986d0 AS uv
+FROM ghcr.io/astral-sh/uv:0.14@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
 FROM python:3.12-slim@sha256:aa943ce411423c7582288f18707ff66eddcbaeb510502d747a72aeb34f30d159 AS build
 COPY --from=uv /uv /usr/local/bin/uv
